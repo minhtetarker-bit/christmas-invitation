@@ -42,7 +42,6 @@
       color: var(--cream);
     }
 
-    /* Falling Snowflakes */
     .snow-container {
       position: fixed;
       inset: 0;
@@ -60,23 +59,16 @@
     }
 
     @keyframes fall {
-      to {
-        transform: translateY(105vh) rotate(360deg);
-      }
+      to { transform: translateY(105vh) rotate(360deg); }
     }
 
-    /* Header Title above Envelope */
     .intro-header {
       text-align: center;
       margin-bottom: 28px;
       z-index: 2;
-      transition: opacity 0.5s ease, transform 0.5s ease;
     }
 
     .intro-header.hidden {
-      opacity: 0;
-      transform: translateY(-20px);
-      pointer-events: none;
       display: none;
     }
 
@@ -97,21 +89,25 @@
       text-shadow: 0 2px 10px rgba(0,0,0,0.5);
     }
 
-    /* Envelope Wrapper */
     .envelope-stage {
       position: relative;
-      z-index: 3;
+      z-index: 5;
       display: flex;
       flex-direction: column;
       align-items: center;
-      transition: opacity 0.5s ease, transform 0.6s ease;
     }
 
     .envelope-stage.opened-hide {
-      opacity: 0;
-      transform: scale(0.9) translateY(30px);
-      pointer-events: none;
       display: none;
+    }
+
+    .envelope-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .envelope {
@@ -121,16 +117,13 @@
       background: var(--env-body);
       border-radius: 8px;
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(243, 214, 139, 0.35);
-      cursor: pointer;
       transition: transform 0.3s ease;
-      perspective: 1000px;
     }
 
-    .envelope:hover {
+    .envelope-btn:hover .envelope {
       transform: translateY(-5px);
     }
 
-    /* Letter peeking inside envelope */
     .letter-preview {
       position: absolute;
       left: 15px;
@@ -147,7 +140,7 @@
       padding: 12px;
       text-align: center;
       color: var(--text-dark);
-      transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: transform 0.6s ease;
       z-index: 2;
     }
 
@@ -155,7 +148,6 @@
       transform: translateY(-95px);
     }
 
-    /* Envelope Front Pocket */
     .pocket-left {
       position: absolute;
       inset: 0;
@@ -184,7 +176,6 @@
       border-top: 1px solid rgba(243, 214, 139, 0.3);
     }
 
-    /* Top Flap */
     .flap {
       position: absolute;
       top: 0;
@@ -194,7 +185,7 @@
       background: linear-gradient(180deg, #a61726 0%, var(--env-flap) 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
-      transition: transform 0.6s ease;
+      transition: transform 0.55s ease;
       z-index: 5;
       border-radius: 8px 8px 0 0;
     }
@@ -204,7 +195,6 @@
       z-index: 1;
     }
 
-    /* Gold Wax Seal */
     .wax-seal {
       position: absolute;
       top: 92px;
@@ -224,13 +214,11 @@
       font-size: 0.85rem;
       color: #4a070e;
       letter-spacing: 1px;
-      transition: opacity 0.3s ease, transform 0.3s ease;
       animation: pulseSeal 2s infinite;
     }
 
     .envelope.open .wax-seal {
       opacity: 0;
-      transform: translateX(-50%) scale(0.5);
     }
 
     @keyframes pulseSeal {
@@ -240,16 +228,16 @@
 
     .tap-hint {
       margin-top: 22px;
+      font-family: 'Noto Sans Myanmar', sans-serif;
       font-size: 0.95rem;
       color: var(--gold);
-      background: rgba(0, 0, 0, 0.3);
-      padding: 8px 18px;
-      border-radius: 20px;
-      border: 1px solid rgba(243, 214, 139, 0.35);
+      background: rgba(0, 0, 0, 0.35);
+      padding: 10px 22px;
+      border-radius: 25px;
+      border: 1px solid rgba(243, 214, 139, 0.45);
       cursor: pointer;
     }
 
-    /* Exact PDF Image Reveal Container */
     .invitation-reveal {
       display: none;
       width: 100%;
@@ -257,7 +245,7 @@
       z-index: 10;
       flex-direction: column;
       align-items: center;
-      animation: cardPopUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: cardPopUp 0.65s ease forwards;
     }
 
     .invitation-reveal.show {
@@ -265,14 +253,8 @@
     }
 
     @keyframes cardPopUp {
-      0% {
-        opacity: 0;
-        transform: translateY(60px) scale(0.9);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      0% { opacity: 0; transform: translateY(45px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .pdf-frame {
@@ -308,13 +290,12 @@
       background: linear-gradient(135deg, #f3d68b, #c9962c);
       color: #3b080e;
       text-decoration: none;
-      padding: 10px 18px;
+      padding: 10px 20px;
       border-radius: 25px;
       font-size: 0.88rem;
       font-weight: 700;
       box-shadow: 0 4px 15px rgba(0,0,0,0.4);
       cursor: pointer;
-      transition: transform 0.2s ease;
     }
 
     .btn-outline {
@@ -322,15 +303,11 @@
       color: var(--gold);
       padding: 10px 18px;
       border-radius: 25px;
+      font-family: 'Noto Sans Myanmar', sans-serif;
       font-size: 0.85rem;
       font-weight: 600;
       border: 1px solid rgba(243, 214, 139, 0.5);
       cursor: pointer;
-      transition: transform 0.2s ease;
-    }
-
-    .btn-gold:hover, .btn-outline:hover {
-      transform: translateY(-2px);
     }
 
     @media (max-width: 400px) {
@@ -340,91 +317,100 @@
 </head>
 <body>
 
-  <!-- Snowfall Container -->
   <div class="snow-container" id="snow"></div>
 
-  <!-- Top Intro Text -->
   <div class="intro-header" id="introHeader">
     <div class="intro-script">Dear Santa</div>
     <div class="intro-main">NOTHING BUT JOY</div>
   </div>
 
-  <!-- Interactive Envelope -->
   <div class="envelope-stage" id="envelopeStage">
-    <div class="envelope" id="envelope" onclick="openEnvelope()">
-      <div class="flap"></div>
-      <div class="letter-preview">
-        <span style="font-size:0.75rem; color:#9e6d1b; font-weight:700;">CHRISTMAS INVITATION</span>
-        <strong style="font-size:1rem; margin-top:4px;">Dear Santa - Nothing But Joy</strong>
-        <span style="font-size:0.8rem; margin-top:4px;">25th Dec 2026</span>
+    <button type="button" class="envelope-btn" id="openBtn1" aria-label="Open Invitation">
+      <div class="envelope" id="envelope">
+        <div class="flap"></div>
+        <div class="letter-preview">
+          <span style="font-size:0.75rem; color:#9e6d1b; font-weight:700;">CHRISTMAS INVITATION</span>
+          <strong style="font-size:1rem; margin-top:4px;">Dear Santa - Nothing But Joy</strong>
+          <span style="font-size:0.8rem; margin-top:4px;">25th Dec 2026</span>
+        </div>
+        <div class="pocket-left"></div>
+        <div class="pocket-right"></div>
+        <div class="pocket-bottom"></div>
+        <div class="wax-seal">MOE</div>
       </div>
-      <div class="pocket-left"></div>
-      <div class="pocket-right"></div>
-      <div class="pocket-bottom"></div>
-      <div class="wax-seal">MOE</div>
-    </div>
-    <div class="tap-hint" onclick="openEnvelope()">✉️ စာအိတ်ဖွင့်ရန် နှိပ်ပါ (Tap to Open)</div>
+    </button>
+    <button type="button" class="tap-hint" id="openBtn2">စာအိတ်ဖွင့်ရန် နှိပ်ပါ (Tap to Open)</button>
   </div>
 
-  <!-- Exact PDF Invitation Revealed -->
   <div class="invitation-reveal" id="invitationReveal">
     <div class="pdf-frame" id="pdfFrame">
-      <!-- Displays exact PDF design exported as invitation.jpg -->
-      <img src="invitation.jpg" alt="Christmas Invitation" onerror="fallbackToPdf()" />
+      <img src="invitation.jpg" alt="Christmas Invitation" id="inviteImg" />
     </div>
 
     <div class="action-bar">
-      <a href="invitation.pdf" download="MOE-Christmas-Invitation.pdf" target="_blank" class="btn-gold">📄 PDF ဖိုင် Download ဆွဲရန်</a>
-      <button class="btn-outline" onclick="closeEnvelope()">✉️ စာအိတ်ပြန်ပိတ်ရန်</button>
+      <a href="invitation.pdf" download="MOE-Christmas-Invitation.pdf" target="_blank" class="btn-gold">PDF ဖိုင် Download ဆွဲရန်</a>
+      <button type="button" class="btn-outline" id="closeBtn">စာအိတ်ပြန်ပိတ်ရန်</button>
     </div>
   </div>
 
   <script>
-    // Generate falling snowflakes
-    const snowContainer = document.getElementById('snow');
-    const flakes = ['❄', '❅', '❆', '•'];
+    const snowContainer = document.getElementById("snow");
+    const flakes = ["❄", "❅", "❆", "•"];
     for (let i = 0; i < 32; i++) {
-      const span = document.createElement('span');
-      span.className = 'snowflake';
+      const span = document.createElement("span");
+      span.className = "snowflake";
       span.textContent = flakes[Math.floor(Math.random() * flakes.length)];
-      span.style.left = Math.random() * 100 + 'vw';
-      span.style.fontSize = (Math.random() * 12 + 10) + 'px';
-      span.style.animationDuration = (Math.random() * 6 + 6) + 's';
-      span.style.animationDelay = (Math.random() * 5) + 's';
+      span.style.left = Math.random() * 100 + "vw";
+      span.style.fontSize = (Math.random() * 12 + 10) + "px";
+      span.style.animationDuration = (Math.random() * 6 + 6) + "s";
+      span.style.animationDelay = (Math.random() * 5) + "s";
       snowContainer.appendChild(span);
     }
 
-    function fallbackToPdf() {
-      const frame = document.getElementById('pdfFrame');
-      frame.innerHTML = '<iframe src="invitation.pdf#toolbar=0&navpanes=0"></iframe>';
-    }
+    const envelope = document.getElementById("envelope");
+    const stage = document.getElementById("envelopeStage");
+    const header = document.getElementById("introHeader");
+    const reveal = document.getElementById("invitationReveal");
 
     function openEnvelope() {
-      const envelope = document.getElementById('envelope');
-      const stage = document.getElementById('envelopeStage');
-      const header = document.getElementById('introHeader');
-      const reveal = document.getElementById('invitationReveal');
-
-      envelope.classList.add('open');
-
-      setTimeout(() => {
-        stage.classList.add('opened-hide');
-        header.classList.add('hidden');
-        reveal.classList.add('show');
-      }, 650);
+      envelope.classList.add("open");
+      setTimeout(function() {
+        stage.classList.add("opened-hide");
+        header.classList.add("hidden");
+        reveal.classList.add("show");
+      }, 600);
     }
 
     function closeEnvelope() {
-      const envelope = document.getElementById('envelope');
-      const stage = document.getElementById('envelopeStage');
-      const header = document.getElementById('introHeader');
-      const reveal = document.getElementById('invitationReveal');
-
-      reveal.classList.remove('show');
-      stage.classList.remove('opened-hide');
-      header.classList.remove('hidden');
-      envelope.classList.remove('open');
+      reveal.classList.remove("show");
+      stage.classList.remove("opened-hide");
+      header.classList.remove("hidden");
+      envelope.classList.remove("open");
     }
+
+    document.getElementById("openBtn1").addEventListener("click", openEnvelope);
+    document.getElementById("openBtn2").addEventListener("click", openEnvelope);
+    document.getElementById("closeBtn").addEventListener("click", closeEnvelope);
+
+    // Auto-try different image extensions if invitation.jpg fails
+    const imgCandidates = [
+      "invitation.png",
+      "invitation.jpeg",
+      "invitation.JPG",
+      "invitation.PNG",
+      "invitation.jpg.jpeg"
+    ];
+    let tryIndex = 0;
+    const inviteImg = document.getElementById("inviteImg");
+
+    inviteImg.addEventListener("error", function() {
+      if (tryIndex < imgCandidates.length) {
+        inviteImg.src = imgCandidates[tryIndex];
+        tryIndex++;
+      } else {
+        document.getElementById("pdfFrame").innerHTML = '<iframe src="invitation.pdf"></iframe>';
+      }
+    });
   </script>
 </body>
 </html>
