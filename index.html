@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dear Santa - Nothing But Joy | Christmas Invitation</title>
+  
+  <!-- Google Fonts for English Script, Serif & Burmese -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Sans+Myanmar:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #45060d;
+      --bg-red: #8b111e;
+      --env-body: #780c17;
+      --env-flap: #991321;
+      --env-pocket: #630912;
+      --gold: #f3d68b;
+      --gold-deep: #c99b3b;
+      --cream: #fffaf0;
+      --text-dark: #3b080e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at center, var(--bg-red) 0%, var(--bg-dark) 100%);
+      font-family: 'Noto Sans Myanmar', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+      padding: 20px;
+      color: var(--cream);
+    }
+
+    /* Falling Snowflakes */
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -20px;
+      color: rgba(255, 255, 255, 0.75);
+      user-select: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+      }
+    }
+
+    /* Header Title above Envelope */
+    .intro-header {
+      text-align: center;
+      margin-bottom: 28px;
+      z-index: 2;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .intro-header.hidden {
+      opacity: 0;
+      transform: translateY(-20px);
+      pointer-events: none;
+    }
+
+    .intro-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.4rem;
+      color: #ffffff;
+      line-height: 1.1;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    }
+
+    .intro-main {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      font-weight: 700;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    /* Envelope Wrapper */
+    .envelope-stage {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: opacity 0.5s ease, transform 0.6s ease;
+    }
+
+    .envelope-stage.opened-hide {
+      opacity: 0;
+      transform: scale(0.9) translateY(30px);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .envelope {
+      position: relative;
+      width: 330px;
+      height: 220px;
+      background: var(--env-body);
+      border-radius: 8px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(243, 214, 139, 0.35);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      perspective: 1000px;
+    }
+
+    .envelope:hover {
+      transform: translateY(-5px);
+    }
+
+    /* Letter peeking inside envelope */
+    .letter-preview {
+      position: absolute;
+      left: 15px;
+      right: 15px;
+      bottom: 12px;
+      height: 185px;
+      background: var(--cream);
+      border-radius: 6px;
+      border: 1.5px solid var(--gold-deep);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      text-align: center;
+      color: var(--text-dark);
+      transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 2;
+    }
+
+    .envelope.open .letter-preview {
+      transform: translateY(-95px);
+    }
+
+    /* Envelope Front Pocket (Left, Right, Bottom triangles) */
+    .pocket-left {
+      position: absolute;
+      inset: 0;
+      background: var(--env-pocket);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+      border-radius: 8px;
+      z-index: 3;
+    }
+
+    .pocket-right {
+      position: absolute;
+      inset: 0;
+      background: var(--env-pocket);
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      border-radius: 8px;
+      z-index: 3;
+    }
+
+    .pocket-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #750b16 0%, #57070f 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      border-radius: 0 0 8px 8px;
+      z-index: 4;
+      border-top: 1px solid rgba(243, 214, 139, 0.3);
+    }
+
+    /* Top Flap */
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 125px;
+      background: linear-gradient(180deg, #a61726 0%, var(--env-flap) 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.6s ease;
+      z-index: 5;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .envelope.open .flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Gold Wax Seal */
+    .wax-seal {
+      position: absolute;
+      top: 92px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffe8a3, #c9962c 70%, #8c6211 100%);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), inset 0 0 0 3px rgba(255, 248, 220, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 6;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #4a070e;
+      letter-spacing: 1px;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      animation: pulseSeal 2s infinite;
+    }
+
+    .envelope.open .wax-seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.5);
+    }
+
+    @keyframes pulseSeal {
+      0%, 100% { box-shadow: 0 4px 12px rgba(0,0,0,0.45), 0 0 0 0 rgba(243, 214, 139, 0.6); }
+      50% { box-shadow: 0 4px 16px rgba(0,0,0,0.45), 0 0 0 10px rgba(243, 214, 139, 0); }
+    }
+
+    .tap-hint {
+      margin-top: 22px;
+      font-size: 0.95rem;
+      color: var(--gold);
+      background: rgba(0, 0, 0, 0.3);
+      padding: 8px 18px;
+      border-radius: 20px;
+      border: 1px solid rgba(243, 214, 139, 0.35);
+      cursor: pointer;
+    }
+
+    /* Full Invitation Card Revealed */
+    .invitation-card {
+      display: none;
+      width: 100%;
+      max-width: 460px;
+      background: var(--cream);
+      color: var(--text-dark);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 0 2px var(--gold);
+      z-index: 10;
+      animation: cardPopUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .invitation-card.show {
+      display: block;
+    }
+
+    @keyframes cardPopUp {
+      0% {
+        opacity: 0;
+        transform: translateY(60px) scale(0.9);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .card-banner {
+      background: linear-gradient(135deg, #690913 0%, #9c1423 50%, #59060f 100%);
+      padding: 24px 20px 20px;
+      text-align: center;
+      position: relative;
+      border-bottom: 3px solid var(--gold-deep);
+    }
+
+    .card-banner img {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .badge-christmas {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(243, 214, 139, 0.5);
+      padding: 3px 12px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+
+    .card-title-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.5rem;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .card-title-main {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .card-title-joy {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.6rem;
+      color: #fff;
+      line-height: 0.9;
+    }
+
+    .card-body {
+      padding: 22px 20px 26px;
+      text-align: center;
+    }
+
+    .friend-pill {
+      display: inline-block;
+      background: #fae8e8;
+      color: #850e1b;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 7px 16px;
+      border-radius: 20px;
+      border: 1px dashed #b82535;
+      margin-bottom: 18px;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .detail-box {
+      background: #fff;
+      border: 1px solid #ebd7b2;
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    .detail-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #9e6d1b;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .detail-value {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #3b080e;
+      line-height: 1.35;
+    }
+
+    .detail-sub {
+      font-size: 0.78rem;
+      color: #6e3b40;
+      font-weight: 400;
+    }
+
+    .gift-notice {
+      background: linear-gradient(135deg, #fdf3dc 0%, #f9e6be 100%);
+      border-left: 4px solid #c9962c;
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: #4a1c08;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #8b111e, #630912);
+      color: var(--gold);
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid var(--gold-deep);
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #780c17;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid #c99b3b;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover, .btn-secondary:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 400px) {
+      .envelope { width: 295px; height: 200px; }
+      .details-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Snowfall Container -->
+  <div class="snow-container" id="snow"></div>
+
+  <!-- Top Intro Text -->
+  <div class="intro-header" id="introHeader">
+    <div class="intro-script">Dear Santa</div>
+    <div class="intro-main">NOTHING BUT JOY</div>
+  </div>
+
+  <!-- Interactive Envelope -->
+  <div class="envelope-stage" id="envelopeStage">
+    <div class="envelope" id="envelope" onclick="openEnvelope()">
+      <div class="flap"></div>
+      <div class="letter-preview">
+        <span style="font-size:0.75rem; color:#9e6d1b; font-weight:700;">CHRISTMAS INVITATION</span>
+        <strong style="font-size:1rem; margin-top:4px;">Dear Santa - Nothing But Joy</strong>
+        <span style="font-size:0.8rem; margin-top:4px;">25th Dec 2026</span>
+      </div>
+      <div class="pocket-left"></div>
+      <div class="pocket-right"></div>
+      <div class="pocket-bottom"></div>
+      <div class="wax-seal">MOE</div>
+    </div>
+    <div class="tap-hint" onclick="openEnvelope()">✉️ စာအိတ်ဖွင့်ရန် နှိပ်ပါ (Tap to Open)</div>
+  </div>
+
+  <!-- Full Invitation Letter Card -->
+  <div class="invitation-card" id="invitationCard">
+    <div class="card-banner">
+      <!-- If banner.jpg is placed in the same folder, it displays automatically -->
+      <img src="banner.jpg" alt="MOE Christmas Banner" onerror="this.style.display='none'" />
+      <div class="badge-christmas">CHRISTMAS</div>
+      <div class="card-title-script">Dear Santa</div>
+      <div class="card-title-main">NOTHING BUT</div>
+      <div class="card-title-joy">Joy</div>
+    </div>
+
+    <div class="card-body">
+      <div class="friend-pill">🎄 သူငယ်ချင်းတစ်ယောက် ခေါ်ဆောင်လာနိုင်ပါသည်</div>
+
+      <div class="details-grid">
+        <div class="detail-box">
+          <div class="detail-label">📅 Date</div>
+          <div class="detail-value">25th Dec 2026</div>
+        </div>
+
+        <div class="detail-box">
+          <div class="detail-label">⏰ Time</div>
+          <div class="detail-value">1:00pm to 3:30pm</div>
+        </div>
+
+        <div class="detail-box">
+          <div class="detail-label">📍 Place</div>
+          <div class="detail-value">Times City Campus</div>
+        </div>
+
+        <div class="detail-box">
+          <div class="detail-label">🎅 Attired Dress Code</div>
+          <div class="detail-value">Christmas Theme <span class="detail-sub">(If it Possible)</span></div>
+        </div>
+      </div>
+
+      <div class="gift-notice">
+        🎁 လက်ဆောင်လဲလှယ်မည့် အစီအစဉ် ပါဝင်ပါသောကြောင့် <strong>15,000 MMK</strong> ထက်မများသော လက်ဆောင်ပစ္စည်းလေးများ ယူဆောင်လာပေးပါရန်
+      </div>
+
+      <div class="btn-group">
+        <!-- Link to original PDF file -->
+        <a href="invitation.pdf" target="_blank" class="btn-primary">📄 PDF ဖိုင်ဖြင့် ကြည့်ရန် / Download</a>
+        <button class="btn-secondary" onclick="closeEnvelope()">စာအိတ်ပြန်ပိတ်ရန်</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Generate falling snowflakes
+    const snowContainer = document.getElementById('snow');
+    const flakes = ['❄', '❅', '❆', '•'];
+    for (let i = 0; i < 32; i++) {
+      const span = document.createElement('span');
+      span.className = 'snowflake';
+      span.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+      span.style.left = Math.random() * 100 + 'vw';
+      span.style.fontSize = (Math.random() * 12 + 10) + 'px';
+      span.style.animationDuration = (Math.random() * 6 + 6) + 's';
+      span.style.animationDelay = (Math.random() * 5) + 's';
+      snowContainer.appendChild(span);
+    }
+
+    function openEnvelope() {
+      const envelope = document.getElementById('envelope');
+      const stage = document.getElementById('envelopeStage');
+      const header = document.getElementById('introHeader');
+      const card = document.getElementById('invitationCard');
+
+      envelope.classList.add('open');
+
+      setTimeout(() => {
+        stage.classList.add('opened-hide');
+        header.classList.add('hidden');
+        card.classList.add('show');
+      }, 650);
+    }
+
+    function closeEnvelope() {
+      const envelope = document.getElementById('envelope');
+      const stage = document.getElementById('envelopeStage');
+      const header = document.getElementById('introHeader');
+      const card = document.getElementById('invitationCard');
+
+      card.classList.remove('show');
+      stage.classList.remove('opened-hide');
+      header.classList.remove('hidden');
+      envelope.classList.remove('open');
+    }
+  </script>
+</body>
+</html>
