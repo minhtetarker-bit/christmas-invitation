@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dear Santa - Nothing But Joy | Christmas Invitation</title>
   
-  <!-- Google Fonts for English Script, Serif & Burmese -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Sans+Myanmar:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -39,7 +38,7 @@
       justify-content: center;
       overflow-x: hidden;
       position: relative;
-      padding: 20px;
+      padding: 20px 14px;
       color: var(--cream);
     }
 
@@ -78,11 +77,12 @@
       opacity: 0;
       transform: translateY(-20px);
       pointer-events: none;
+      display: none;
     }
 
     .intro-script {
       font-family: 'Great Vibes', cursive;
-      font-size: 2.4rem;
+      font-size: 2.5rem;
       color: #ffffff;
       line-height: 1.1;
       text-shadow: 0 2px 10px rgba(0,0,0,0.4);
@@ -111,7 +111,7 @@
       opacity: 0;
       transform: scale(0.9) translateY(30px);
       pointer-events: none;
-      position: absolute;
+      display: none;
     }
 
     .envelope {
@@ -155,7 +155,7 @@
       transform: translateY(-95px);
     }
 
-    /* Envelope Front Pocket (Left, Right, Bottom triangles) */
+    /* Envelope Front Pocket */
     .pocket-left {
       position: absolute;
       inset: 0;
@@ -249,22 +249,19 @@
       cursor: pointer;
     }
 
-    /* Full Invitation Card Revealed */
-    .invitation-card {
+    /* Exact PDF Image Reveal Container */
+    .invitation-reveal {
       display: none;
       width: 100%;
-      max-width: 460px;
-      background: var(--cream);
-      color: var(--text-dark);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 0 2px var(--gold);
+      max-width: 500px;
       z-index: 10;
+      flex-direction: column;
+      align-items: center;
       animation: cardPopUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    .invitation-card.show {
-      display: block;
+    .invitation-reveal.show {
+      display: flex;
     }
 
     @keyframes cardPopUp {
@@ -278,162 +275,66 @@
       }
     }
 
-    .card-banner {
-      background: linear-gradient(135deg, #690913 0%, #9c1423 50%, #59060f 100%);
-      padding: 24px 20px 20px;
-      text-align: center;
-      position: relative;
-      border-bottom: 3px solid var(--gold-deep);
-    }
-
-    .card-banner img {
+    .pdf-frame {
       width: 100%;
-      border-radius: 8px;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 0 2px var(--gold);
+      background: #5c0811;
     }
 
-    .badge-christmas {
-      display: inline-block;
-      font-size: 0.75rem;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--gold);
-      border: 1px solid rgba(243, 214, 139, 0.5);
-      padding: 3px 12px;
-      border-radius: 12px;
-      margin-bottom: 8px;
+    .pdf-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
     }
 
-    .card-title-script {
-      font-family: 'Great Vibes', cursive;
-      font-size: 2.5rem;
-      color: #fff;
-      line-height: 1;
+    .pdf-frame iframe {
+      display: block;
+      width: 100%;
+      height: 75vh;
+      border: none;
     }
 
-    .card-title-main {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.75rem;
-      color: var(--gold);
-      letter-spacing: 2px;
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    .card-title-joy {
-      font-family: 'Great Vibes', cursive;
-      font-size: 2.6rem;
-      color: #fff;
-      line-height: 0.9;
-    }
-
-    .card-body {
-      padding: 22px 20px 26px;
-      text-align: center;
-    }
-
-    .friend-pill {
-      display: inline-block;
-      background: #fae8e8;
-      color: #850e1b;
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 7px 16px;
-      border-radius: 20px;
-      border: 1px dashed #b82535;
-      margin-bottom: 18px;
-    }
-
-    .details-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 18px;
-      text-align: left;
-    }
-
-    .detail-box {
-      background: #fff;
-      border: 1px solid #ebd7b2;
-      border-radius: 10px;
-      padding: 12px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-    }
-
-    .detail-label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #9e6d1b;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .detail-value {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #3b080e;
-      line-height: 1.35;
-    }
-
-    .detail-sub {
-      font-size: 0.78rem;
-      color: #6e3b40;
-      font-weight: 400;
-    }
-
-    .gift-notice {
-      background: linear-gradient(135deg, #fdf3dc 0%, #f9e6be 100%);
-      border-left: 4px solid #c9962c;
-      border-radius: 8px;
-      padding: 14px;
-      font-size: 0.88rem;
-      line-height: 1.65;
-      color: #4a1c08;
-      font-weight: 600;
-      margin-bottom: 20px;
-    }
-
-    .btn-group {
+    .action-bar {
+      margin-top: 16px;
       display: flex;
       gap: 10px;
       justify-content: center;
       flex-wrap: wrap;
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, #8b111e, #630912);
-      color: var(--gold);
+    .btn-gold {
+      background: linear-gradient(135deg, #f3d68b, #c9962c);
+      color: #3b080e;
       text-decoration: none;
-      padding: 11px 18px;
-      border-radius: 8px;
+      padding: 10px 18px;
+      border-radius: 25px;
       font-size: 0.88rem;
-      font-weight: 600;
-      border: 1px solid var(--gold-deep);
+      font-weight: 700;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
       cursor: pointer;
-      transition: transform 0.2s ease, opacity 0.2s ease;
+      transition: transform 0.2s ease;
     }
 
-    .btn-secondary {
-      background: transparent;
-      color: #780c17;
-      padding: 11px 16px;
-      border-radius: 8px;
+    .btn-outline {
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--gold);
+      padding: 10px 18px;
+      border-radius: 25px;
       font-size: 0.85rem;
       font-weight: 600;
-      border: 1px solid #c99b3b;
+      border: 1px solid rgba(243, 214, 139, 0.5);
       cursor: pointer;
+      transition: transform 0.2s ease;
     }
 
-    .btn-primary:hover, .btn-secondary:hover {
-      opacity: 0.9;
-      transform: translateY(-1px);
+    .btn-gold:hover, .btn-outline:hover {
+      transform: translateY(-2px);
     }
 
     @media (max-width: 400px) {
       .envelope { width: 295px; height: 200px; }
-      .details-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -465,51 +366,16 @@
     <div class="tap-hint" onclick="openEnvelope()">✉️ စာအိတ်ဖွင့်ရန် နှိပ်ပါ (Tap to Open)</div>
   </div>
 
-  <!-- Full Invitation Letter Card -->
-  <div class="invitation-card" id="invitationCard">
-    <div class="card-banner">
-      <!-- If banner.jpg is placed in the same folder, it displays automatically -->
-      <img src="banner.jpg" alt="MOE Christmas Banner" onerror="this.style.display='none'" />
-      <div class="badge-christmas">CHRISTMAS</div>
-      <div class="card-title-script">Dear Santa</div>
-      <div class="card-title-main">NOTHING BUT</div>
-      <div class="card-title-joy">Joy</div>
+  <!-- Exact PDF Invitation Revealed -->
+  <div class="invitation-reveal" id="invitationReveal">
+    <div class="pdf-frame" id="pdfFrame">
+      <!-- Displays exact PDF design exported as invitation.jpg -->
+      <img src="invitation.jpg" alt="Christmas Invitation" onerror="fallbackToPdf()" />
     </div>
 
-    <div class="card-body">
-      <div class="friend-pill">🎄 သူငယ်ချင်းတစ်ယောက် ခေါ်ဆောင်လာနိုင်ပါသည်</div>
-
-      <div class="details-grid">
-        <div class="detail-box">
-          <div class="detail-label">📅 Date</div>
-          <div class="detail-value">25th Dec 2026</div>
-        </div>
-
-        <div class="detail-box">
-          <div class="detail-label">⏰ Time</div>
-          <div class="detail-value">1:00pm to 3:30pm</div>
-        </div>
-
-        <div class="detail-box">
-          <div class="detail-label">📍 Place</div>
-          <div class="detail-value">Times City Campus</div>
-        </div>
-
-        <div class="detail-box">
-          <div class="detail-label">🎅 Attired Dress Code</div>
-          <div class="detail-value">Christmas Theme <span class="detail-sub">(If it Possible)</span></div>
-        </div>
-      </div>
-
-      <div class="gift-notice">
-        🎁 လက်ဆောင်လဲလှယ်မည့် အစီအစဉ် ပါဝင်ပါသောကြောင့် <strong>15,000 MMK</strong> ထက်မများသော လက်ဆောင်ပစ္စည်းလေးများ ယူဆောင်လာပေးပါရန်
-      </div>
-
-      <div class="btn-group">
-        <!-- Link to original PDF file -->
-        <a href="invitation.pdf" target="_blank" class="btn-primary">📄 PDF ဖိုင်ဖြင့် ကြည့်ရန် / Download</a>
-        <button class="btn-secondary" onclick="closeEnvelope()">စာအိတ်ပြန်ပိတ်ရန်</button>
-      </div>
+    <div class="action-bar">
+      <a href="invitation.pdf" download="MOE-Christmas-Invitation.pdf" target="_blank" class="btn-gold">📄 PDF ဖိုင် Download ဆွဲရန်</a>
+      <button class="btn-outline" onclick="closeEnvelope()">✉️ စာအိတ်ပြန်ပိတ်ရန်</button>
     </div>
   </div>
 
@@ -528,18 +394,23 @@
       snowContainer.appendChild(span);
     }
 
+    function fallbackToPdf() {
+      const frame = document.getElementById('pdfFrame');
+      frame.innerHTML = '<iframe src="invitation.pdf#toolbar=0&navpanes=0"></iframe>';
+    }
+
     function openEnvelope() {
       const envelope = document.getElementById('envelope');
       const stage = document.getElementById('envelopeStage');
       const header = document.getElementById('introHeader');
-      const card = document.getElementById('invitationCard');
+      const reveal = document.getElementById('invitationReveal');
 
       envelope.classList.add('open');
 
       setTimeout(() => {
         stage.classList.add('opened-hide');
         header.classList.add('hidden');
-        card.classList.add('show');
+        reveal.classList.add('show');
       }, 650);
     }
 
@@ -547,9 +418,9 @@
       const envelope = document.getElementById('envelope');
       const stage = document.getElementById('envelopeStage');
       const header = document.getElementById('introHeader');
-      const card = document.getElementById('invitationCard');
+      const reveal = document.getElementById('invitationReveal');
 
-      card.classList.remove('show');
+      reveal.classList.remove('show');
       stage.classList.remove('opened-hide');
       header.classList.remove('hidden');
       envelope.classList.remove('open');
